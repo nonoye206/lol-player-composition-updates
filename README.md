@@ -1,5 +1,17 @@
 # Who Plays Changes, but Does It Matter?
 
+## Interactive portfolio · 英雄平衡实验室
+
+**[在线体验 · Launch Balance Lab](https://nonoye206.github.io/lol-player-composition-updates/)** · [Download the offline HTML](https://raw.githubusercontent.com/nonoye206/lol-player-composition-updates/main/BalanceLab.html)
+
+英雄加强后胜率反而下降，调整就失败了吗？先看原始胜率，选择加强、削弱或保持不变。再查看玩家构成与标准化胜率，看看你是否会改变判断。
+
+Try two rounds of balance decisions across 97 cases from 17 patches. Start with Yone (26.3), Smolder (26.1) or Vayne (26.17). The interface is in Chinese.
+
+[![Balance Lab showing three featured champions and the first decision for Yone](docs/balance-lab.png)](https://nonoye206.github.io/lol-player-composition-updates/)
+
+Run `python src/build_portfolio.py` with Python 3.9+ to regenerate `events.js` and a portable `BalanceLab.html` from the study tables, [patch summaries](data/balance_notes.txt) and local art. Champion images come from [Riot Data Dragon](https://ddragon.leagueoflegends.com/cdn/img/champion/splash/Yone_0.jpg). Each case links to its official patch notes. This independent project is unaffiliated with Riot Games.
+
 ## Player Composition Around League of Legends Updates
 
 > **Who plays changes a lot—but, for win rate, it matters less than expected.**

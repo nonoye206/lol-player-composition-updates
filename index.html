@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>英雄平衡实验室 · League of Legends</title>
+<link rel="stylesheet" href="style.css">
+<header><nav>
+<svg width="42" height="48" viewBox="0 0 44 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 2 42 22 22 45 2 22Z M22 9v28M8 22h28 M13 17l-5 10h10zm18 0-5 10h10z"/><path fill="currentColor" d="m22 10 4 5-4 5-4-5z"/></svg>
+<div class="brand">英雄平衡实验室<small>LEAGUE OF LEGENDS</small></div>
+<button class="plain" onclick="method.showModal()"><svg viewBox="0 0 24 24"><path d="M12 6Q8 3 2 5v14q6-2 10 1 4-3 10-1V5q-6-2-10 1v14"/></svg>数据与方法</button>
+</nav></header>
+<main>
+<div class="row intro"><h2>精选案例</h2><span class="sub">17 个版本 · 64 名英雄 · 97 个案例</span></div>
+<section id="featured" aria-label="精选案例"></section>
+<div class="tools"><label>游戏版本<select id="patch"></select></label><label>英雄<select id="champ"></select></label><button class="plain" id="random"><svg viewBox="0 0 24 24"><path d="M3 6h3c6 0 6 12 12 12h3m-4-4 4 4-4 4M3 18h3q2 0 4-3m4-6q2-3 4-3h3m-4-4 4 4-4 4"/></svg>换个案例</button></div>
+<section id="hero"></section>
+<div id="steps"></div>
+<div id="view" aria-live="polite"></div>
+<footer>NA1　/　单双排　 ·　 500 名玩家　 ·　 97 个英雄调整案例 <span>独立研究作品　·　原画 © Riot Games</span></footer>
+</main>
+<dialog id="method"><form method="dialog"><button class="plain" aria-label="关闭">×</button></form>
+<h2>数据与方法</h2>
+<p>北美服单双排固定样本共 500 人，来自黄金至大师以上五个段位，每段位五个主位置各 20 人，共覆盖 141,738 场比赛。样本刻意均衡，不能代表全服。</p>
+<p>从 258 个官方改动中选取相邻版本各至少有 10 名该英雄使用者的 97 个案例。主分析进一步要求对局前有 100 场可观察历史，因此合格人数可能低于 10。原始胜率为合格玩家对局中的获胜比例。</p>
+<p>标准化使用逻辑回归，在更新前的对局构成上分别预测两个时期的胜率。控制项包括近百场英雄使用次数的 log(1 + 次数)、段位与主位置。构成项约等于原始变化减标准化变化。</p>
+<p>玩家分布按人去重，熟练度取当期合格对局中最低的历史使用次数。模型按玩家对局加权，所以图中人数比例无法直接复算模型结果。</p>
+<p>各案例摘录一项或部分改动。同期装备、对手、其他英雄变化与抽样波动都可能影响胜率。此处没有显著性检验，不能据此确认因果关系。</p>
+<a href="README.md" target="_blank">研究说明 ↗</a>　<a href="results/rq3/rq3_event_performance.csv" download>下载结果表 ↓</a>
+</dialog>
+<script src="events.js"></script><script src="app.js"></script>
+</html>
